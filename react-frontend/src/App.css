@@ -1,0 +1,308 @@
+#root {
+  min-height: 100vh;
+}
+
+.topbar {
+  display: flex;
+  min-height: 76px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 14px max(24px, calc((100% - 1120px) / 2));
+  background: #fff;
+  border-bottom: 1px solid #e4ebe5;
+}
+
+.brand {
+  color: #246b3b;
+  font-size: 22px;
+  font-weight: 750;
+  letter-spacing: -0.5px;
+  text-decoration: none;
+}
+
+.tagline,
+.optional,
+.footer-note {
+  color: #64736a;
+  font-size: 14px;
+}
+
+.account {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 14px;
+}
+
+.role-tag {
+  display: inline-block;
+  margin-left: 5px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #edf5ee;
+  color: #246b3b;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+main {
+  width: min(1120px, calc(100% - 40px));
+  margin: 40px auto;
+  padding: 32px;
+  border: 1px solid #e2eae3;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 30px rgb(22 57 34 / 5%);
+}
+
+.auth-card {
+  width: min(480px, calc(100% - 32px));
+  margin: 64px auto 28px;
+  padding: 36px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: #438354;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 1px;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 10px;
+  color: #20372a;
+  font-size: clamp(26px, 4vw, 34px);
+  letter-spacing: -0.8px;
+}
+
+h2 {
+  margin-bottom: 10px;
+  color: #20372a;
+  font-size: 23px;
+}
+
+.intro {
+  margin-bottom: 26px;
+  color: #64736a;
+  line-height: 1.6;
+}
+
+form {
+  display: grid;
+  max-width: 640px;
+  gap: 17px;
+}
+
+label {
+  display: grid;
+  gap: 7px;
+  color: #34473a;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #d3ded5;
+  border-radius: 8px;
+  background: #fff;
+  color: #26332a;
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: #39834e;
+  outline: 3px solid rgb(57 131 78 / 14%);
+}
+
+button {
+  min-height: 42px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 8px;
+  font-weight: 650;
+}
+
+.button-primary {
+  width: fit-content;
+  background: #287c43;
+  color: #fff;
+}
+
+.button-primary:hover:not(:disabled) {
+  background: #206937;
+}
+
+.button-secondary {
+  width: fit-content;
+  border: 1px solid #d3ded5;
+  background: #fff;
+  color: #31523a;
+}
+
+.button-secondary:hover {
+  background: #f3f8f3;
+}
+
+.auth-switch {
+  margin: 22px 0 0;
+  color: #64736a;
+  font-size: 14px;
+}
+
+.text-button {
+  min-height: auto;
+  padding: 0;
+  background: transparent;
+  color: #287c43;
+}
+
+.text-button:hover {
+  text-decoration: underline;
+}
+
+.error-message {
+  margin: 16px 0 0;
+  color: #a22929;
+  line-height: 1.5;
+}
+
+.notice-message {
+  color: #42644b;
+}
+
+.footer-note {
+  margin: 0 auto 30px;
+  text-align: center;
+}
+
+.thank-you {
+  max-width: 600px;
+  padding: 26px;
+  border: 1px solid #d4e8d8;
+  border-radius: 12px;
+  background: #f4faf5;
+}
+
+.thank-you p {
+  margin-bottom: 20px;
+  color: #526459;
+  line-height: 1.6;
+}
+
+.success-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 16px;
+  place-items: center;
+  border-radius: 50%;
+  background: #287c43;
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  margin-top: 20px;
+  border-collapse: collapse;
+  background: white;
+  font-size: 14px;
+}
+
+th,
+td {
+  min-width: 105px;
+  padding: 13px 12px;
+  border-bottom: 1px solid #e5ebe6;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background: #f0f6f1;
+  color: #365a3e;
+  font-size: 12px;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+td small {
+  display: block;
+  margin-top: 5px;
+  color: #718077;
+  line-height: 1.4;
+}
+
+.review-details {
+  min-width: 230px;
+  max-width: 360px;
+  white-space: normal;
+  line-height: 1.5;
+}
+
+.capitalize {
+  text-transform: capitalize;
+}
+
+.priority {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #f0f2f0;
+  color: #46534a;
+  text-transform: capitalize;
+}
+
+.priority-high,
+.priority-urgent {
+  background: #fff0ed;
+  color: #a43c2b;
+}
+
+@media (max-width: 640px) {
+  .topbar {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 16px 20px;
+  }
+
+  .account {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  main {
+    width: calc(100% - 24px);
+    margin: 20px auto;
+    padding: 22px 18px;
+  }
+
+  .auth-card {
+    width: calc(100% - 24px);
+    margin-top: 28px;
+  }
+}
