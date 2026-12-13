@@ -9,6 +9,7 @@ export default defineConfig(({ mode }) => {
   }
 
   return {
+    base: '/full_front/',
     devtools: {
       apply: 'serve',
     },
