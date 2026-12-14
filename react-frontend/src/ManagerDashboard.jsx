@@ -121,7 +121,7 @@ export default function ManagerDashboard({ accessToken }) {
       setComplaints((current) =>
         current.map((complaint) =>
           complaint.id === updatedComplaint.id
-            ? updatedComplaint
+            ? { ...updatedComplaint, photo: complaint.photo }
             : complaint
         )
       );
