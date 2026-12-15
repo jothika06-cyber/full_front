@@ -57,13 +57,28 @@ function ComplaintPhoto({ url, accessToken, title }) {
 
 export default function ManagerDashboard({ accessToken }) {
   const [complaints, setComplaints] = useState([]);
+  const [summary, setSummary] = useState(null);
   const [message, setMessage] = useState("Loading complaints...");
   const [updatingId, setUpdatingId] = useState(null);
+  const [count, setCount] = useState(0);
+  const [page, setPage] = useState(1);
+  const [search, setSearch] = useState("");
+  const [category, setCategory] = useState("");
+  const [status, setStatus] = useState("");
+  const [ordering, setOrdering] = useState("-created_at");
 
   useEffect(() => {
     const controller = new AbortController();
+    const params = new URLSearchParams({
+      page: String(page),
+      page_size: "10",
+      ordering,
+    });
+    if (search.trim()) params.set("search", search.trim());
+    if (category) params.set("category", category);
+    if (status) params.set("status", status);
 
-    fetch(`${API_BASE}/api/complaints/`, {
+    fetch(`${API_BASE}/api/complaints/?${params}`, {
       headers: { Authorization: `Bearer ${accessToken}` },
       signal: controller.signal,
     })
@@ -76,15 +91,38 @@ export default function ManagerDashboard({ accessToken }) {
         return response.json();
       })
       .then((data) => {
-        setComplaints(data);
+        setComplaints(data.results);
+        setCount(data.count);
         setMessage(
-          data.length ? "" : "No complaints have been submitted yet."
+          data.count ? "" : "No complaints match these filters."
         );
       })
       .catch((error) => {
         if (error.name !== "AbortError") {
           setMessage(error.message);
         }
+      });
+
+    return () => controller.abort();
+  }, [accessToken, category, ordering, page, search, status]);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch(`${API_BASE}/api/complaints/summary/`, {
+      headers: { Authorization: `Bearer ${accessToken}` },
+      signal: controller.signal,
+    })
+      .then(async (response) => {
+        if (!response.ok) {
+          throw new Error(
+            await getErrorMessage(response, "Could not load dashboard statistics.")
+          );
+        }
+        return response.json();
+      })
+      .then(setSummary)
+      .catch((error) => {
+        if (error.name !== "AbortError") setMessage(error.message);
       });
 
     return () => controller.abort();
@@ -125,6 +163,22 @@ export default function ManagerDashboard({ accessToken }) {
             : complaint
         )
       );
+      setSummary((current) => {
+        if (!current) return current;
+        const byStatus = { ...current.by_status };
+        byStatus[updatedComplaint.status] =
+            (byStatus[updatedComplaint.status] || 0) + 1;
+        const previousStatus = complaints.find(
+            (complaint) => complaint.id === updatedComplaint.id
+        )?.status;
+        if (previousStatus) {
+            byStatus[previousStatus] = Math.max(
+              0,
+              (byStatus[previousStatus] || 0) - 1
+            );
+        }
+        return { ...current, by_status: byStatus };
+      });
 
       setMessage(`Status updated for "${updatedComplaint.title}".`);
     } catch (error) {
@@ -141,6 +195,89 @@ export default function ManagerDashboard({ accessToken }) {
       <p className="intro">
         Review resident reports and keep each complaint's status up to date.
       </p>
+
+      {summary && (
+        <>
+          <section className="stats-grid" aria-label="Complaint statistics">
+            <article className="stat-card stat-total">
+              <span>Total reports</span>
+              <strong>{summary.total}</strong>
+            </article>
+            <article className="stat-card">
+              <span>New</span>
+              <strong>{summary.by_status.new || 0}</strong>
+            </article>
+            <article className="stat-card">
+              <span>In progress</span>
+              <strong>{summary.by_status.progress || 0}</strong>
+            </article>
+            <article className="stat-card">
+              <span>Resolved</span>
+              <strong>{summary.by_status.resolved || 0}</strong>
+            </article>
+          </section>
+          <p className="category-summary">
+            By category:{" "}
+            {Object.entries(summary.by_category)
+              .map(([name, total]) => `${name} ${total}`)
+              .join(" · ") || "No reports yet"}
+          </p>
+        </>
+      )}
+
+      <section className="filter-panel" aria-label="Filter complaints">
+        <label>
+          Search reports
+          <input
+            type="search"
+            value={search}
+            placeholder="Title, description, or address"
+            onChange={(event) => {
+              setSearch(event.target.value);
+              setPage(1);
+            }}
+          />
+        </label>
+        <label>
+          Category
+          <select value={category} onChange={(event) => {
+            setCategory(event.target.value);
+            setPage(1);
+          }}>
+            <option value="">All categories</option>
+            <option value="roads">Roads</option>
+            <option value="waste">Waste</option>
+            <option value="lighting">Street lighting</option>
+            <option value="water">Water supply</option>
+            <option value="other">Other</option>
+          </select>
+        </label>
+        <label>
+          Status
+          <select value={status} onChange={(event) => {
+            setStatus(event.target.value);
+            setPage(1);
+          }}>
+            <option value="">All statuses</option>
+            <option value="new">New</option>
+            <option value="review">Under review</option>
+            <option value="progress">In progress</option>
+            <option value="resolved">Resolved</option>
+          </select>
+        </label>
+        <label>
+          Sort by
+          <select value={ordering} onChange={(event) => {
+            setOrdering(event.target.value);
+            setPage(1);
+          }}>
+            <option value="-created_at">Newest first</option>
+            <option value="created_at">Oldest first</option>
+            <option value="priority">Priority</option>
+            <option value="title">Title A–Z</option>
+          </select>
+        </label>
+      </section>
 
       {message && (
         <p
@@ -185,6 +322,16 @@ export default function ManagerDashboard({ accessToken }) {
                   <td>
                     <span className="capitalize">{complaint.category}</span>
                     <small>{complaint.address}</small>
+                    {complaint.latitude != null && complaint.longitude != null && (
+                      <a
+                        className="map-link"
+                        href={`https://www.openstreetmap.org/?mlat=${complaint.latitude}&mlon=${complaint.longitude}#map=16/${complaint.latitude}/${complaint.longitude}`}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        View map
+                      </a>
+                    )}
                   </td>
 
                   <td className="review-details">{complaint.description}</td>
@@ -230,6 +377,29 @@ export default function ManagerDashboard({ accessToken }) {
           </table>
         </div>
       )}
+
+      <div className="pagination">
+        <span>{count} report{count === 1 ? "" : "s"}</span>
+        <div>
+          <button
+            className="button-secondary"
+            type="button"
+            disabled={page === 1}
+            onClick={() => setPage((current) => current - 1)}
+          >
+            Previous
+          </button>
+          <span>Page {page}</span>
+          <button
+            className="button-secondary"
+            type="button"
+            disabled={page * 10 >= count}
+            onClick={() => setPage((current) => current + 1)}
+          >
+            Next
+          </button>
+        </div>
+      </div>
     </main>
   );
 }
