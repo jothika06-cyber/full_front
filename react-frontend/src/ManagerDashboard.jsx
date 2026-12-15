@@ -189,12 +189,17 @@ export default function ManagerDashboard({ accessToken }) {
   }
 
   return (
-    <main>
-      <p className="eyebrow">ADMINISTRATION</p>
-      <h1>Complaint reviews</h1>
-      <p className="intro">
-        Review resident reports and keep each complaint's status up to date.
-      </p>
+    <main className="dashboard-main">
+      <header className="page-heading">
+        <div>
+          <p className="eyebrow">ADMINISTRATION</p>
+          <h1>Complaint reviews</h1>
+          <p className="intro">
+            Review resident reports and keep each complaint's status up to date.
+          </p>
+        </div>
+        <div className="heading-stamp" aria-hidden="true">CP</div>
+      </header>
 
       {summary && (
         <>

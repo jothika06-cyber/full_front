@@ -119,10 +119,15 @@ export default function ResidentComplaint({ accessToken }) {
   }
 
   return (
-    <main>
-      <p className="eyebrow">YOUR VOICE MATTERS</p>
-      <h1>Report a neighborhood issue</h1>
-      <p className="intro">Share the details so your community administrator can review it.</p>
+    <main className="dashboard-main">
+      <header className="page-heading">
+        <div>
+          <p className="eyebrow">RESIDENT SERVICES</p>
+          <h1>Report a neighborhood issue</h1>
+          <p className="intro">Share the details so your community administrator can review it.</p>
+        </div>
+        <div className="heading-stamp" aria-hidden="true">CP</div>
+      </header>
 
       {submittedTitle ? (
         <section className="thank-you" role="status">

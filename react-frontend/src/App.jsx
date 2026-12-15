@@ -84,6 +84,7 @@ function App() {
       <>
         <header className="topbar">
           <a className="brand" href="/">CivicPulse</a>
+          <span className="workspace-label">Community services</span>
           <div className="account">
             <span>
               {session.user.username} <span className="role-tag">{isAdmin ? "Admin" : "Resident"}</span>
@@ -103,70 +104,90 @@ function App() {
     <>
       <header className="topbar">
         <a className="brand" href="/">CivicPulse</a>
-        <span className="tagline">Better neighborhoods start with being heard.</span>
+        <span className="workspace-label">Community services</span>
       </header>
-      <main className="auth-card">
-        <p className="eyebrow">COMMUNITY ISSUE REPORTING</p>
-        <h1>{isRegistering ? "Create your account" : "Welcome back"}</h1>
-        <p className="intro">
-          {isRegistering
-            ? "Join CivicPulse to report neighborhood issues and follow their progress."
-            : "Sign in to report an issue or review community complaints."}
-        </p>
+      <main className="auth-layout">
+        <section className="auth-hero">
+          <p className="eyebrow">A BETTER WAY TO BE HEARD</p>
+          <h1>Stronger communities start with listening.</h1>
+          <p>
+            CivicPulse brings residents and local teams together to report
+            neighborhood concerns and follow them through to resolution.
+          </p>
+          <ul className="auth-benefits">
+            <li><span>01</span> Submit a clear, detailed report</li>
+            <li><span>02</span> Keep track of progress and updates</li>
+            <li><span>03</span> Help improve the place you call home</li>
+          </ul>
+          <div className="hero-note">
+            <span className="hero-note-mark">C</span>
+            <span>Community concerns, handled with care.</span>
+          </div>
+        </section>
 
-        <form onSubmit={handleSubmit}>
-          <label>
-            Username
-            <input name="username" autoComplete="username" required maxLength="150" />
-          </label>
+        <section className="auth-card">
+          <p className="eyebrow">{isRegistering ? "GET STARTED" : "RESIDENT & STAFF PORTAL"}</p>
+          <h2>{isRegistering ? "Create your account" : "Welcome back"}</h2>
+          <p className="intro">
+            {isRegistering
+              ? "Create an account to report local issues and follow their progress."
+              : "Sign in to report an issue or review community complaints."}
+          </p>
 
-          {isRegistering && (
+          <form onSubmit={handleSubmit}>
             <label>
-              Email <span className="optional">(optional)</span>
-              <input name="email" type="email" autoComplete="email" />
+              Username
+              <input name="username" autoComplete="username" required maxLength="150" />
             </label>
-          )}
 
-          <label>
-            Password
-            <input
-              name="password"
-              type="password"
-              autoComplete={isRegistering ? "new-password" : "current-password"}
-              minLength={isRegistering ? 8 : undefined}
-              required
-            />
-          </label>
+            {isRegistering && (
+              <label>
+                Email <span className="optional">(optional)</span>
+                <input name="email" type="email" autoComplete="email" />
+              </label>
+            )}
 
-          {isRegistering && (
             <label>
-              Confirm password
-              <input name="confirmPassword" type="password" autoComplete="new-password" minLength="8" required />
+              Password
+              <input
+                name="password"
+                type="password"
+                autoComplete={isRegistering ? "new-password" : "current-password"}
+                minLength={isRegistering ? 8 : undefined}
+                required
+              />
             </label>
-          )}
 
-          <button className="button-primary" type="submit" disabled={loading}>
-            {loading
-              ? (isRegistering ? "Creating account..." : "Signing in...")
-              : (isRegistering ? "Create account" : "Sign in")}
-          </button>
-        </form>
+            {isRegistering && (
+              <label>
+                Confirm password
+                <input name="confirmPassword" type="password" autoComplete="new-password" minLength="8" required />
+              </label>
+            )}
 
-        {error && <p className="error-message" role="alert">{error}</p>}
+            <button className="button-primary auth-submit" type="submit" disabled={loading}>
+              {loading
+                ? (isRegistering ? "Creating account..." : "Signing in...")
+                : (isRegistering ? "Create account" : "Sign in")}
+            </button>
+          </form>
 
-        <p className="auth-switch">
-          {isRegistering ? "Already have an account?" : "New to CivicPulse?"}{" "}
-          <button
-            className="text-button"
-            type="button"
-            onClick={() => {
-              setMode(isRegistering ? "login" : "register");
-              setError("");
-            }}
-          >
-            {isRegistering ? "Sign in" : "Create an account"}
-          </button>
-        </p>
+          {error && <p className="error-message" role="alert">{error}</p>}
+
+          <p className="auth-switch">
+            {isRegistering ? "Already have an account?" : "New to CivicPulse?"}{" "}
+            <button
+              className="text-button"
+              type="button"
+              onClick={() => {
+                setMode(isRegistering ? "login" : "register");
+                setError("");
+              }}
+            >
+              {isRegistering ? "Sign in" : "Create an account"}
+            </button>
+          </p>
+        </section>
       </main>
       <footer className="footer-note">
         Administrator accounts are created by the site administrator.
